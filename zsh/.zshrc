@@ -70,7 +70,7 @@ ZSH_THEME="agnoster"
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git aliases ansible aws conda conda-env dnf docker docker-compose dotenv kubectl rclone ssh terraform themes tmux tldr)
+plugins=(git aliases ansible aws conda conda-env dnf docker docker-compose dotenv kubectl rclone ssh terraform themes tmux tldr talosctl fluxcd conda-zsh-completion velero)
 
 source $ZSH/oh-my-zsh.sh
 
@@ -102,3 +102,16 @@ source $ZSH/oh-my-zsh.sh
 # Example aliases
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
+alias t=talosctl
+alias gu="git add -u;git commit -m 'auto commit';git push origin"
+
+# Exports
+export TALOSCONFIG=~/.talos/config
+export PATH=/home/andrei/Tools/android-studio/bin:$PATH
+alias v=velero
+complete -F __start_velero v
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/andrei/.local/bin:$PATH"
+export PATH="/home/andrei/.local/bin:$PATH"
