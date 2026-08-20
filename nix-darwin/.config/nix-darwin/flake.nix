@@ -15,18 +15,33 @@
       system.primaryUser = "andrei";
       environment.systemPackages =
         [ pkgs.vim
-	  pkgs.neovim
-	  pkgs.stow
-	  pkgs.tmux
-	  pkgs.htop
-	  pkgs.k9s
-	  pkgs.kubectl
-	  pkgs.talosctl
-	  pkgs.container
+          pkgs.neovim
+          pkgs.stow
+          pkgs.tmux
+          pkgs.htop
+          pkgs.k9s
+          pkgs.kubectl
+          pkgs.talosctl
+          pkgs.container
+          pkgs.gh
+          pkgs.glab
+          pkgs.age
+          pkgs.sops
+          pkgs.fluxcd
+          pkgs.ollama
+          pkgs.minikube
+          pkgs.kustomize
         ];
       homebrew = {
        enable = true;
-       casks = [ "visual-studio-code" "chiri" "rectangle" "iterm2" "obsidian" "tuta-mail"];
+       brews = [ "docker" "docker-compose" "docker-buildx" "colima" "helm" ];
+       casks = [ "visual-studio-code" "chiri" "rectangle" "iterm2" "obsidian" "tuta-mail" "ungoogled-chromium" "signal" "spotify" "miniconda" "rclone-manager" "macfuse"];
+      taps = [
+        {
+          name = "Zarestia-Dev/zarestia";
+          trusted = true;
+        }
+      ];
       };
       # Necessary for using flakes on this system.
       nix.settings.experimental-features = "nix-command flakes";
